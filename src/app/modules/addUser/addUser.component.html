@@ -1,0 +1,112 @@
+<div class="background-geral">
+  <div class="row pt-3 px-3">
+    <div class="col-12">
+      <div class="row">
+        <div class="col-12">
+          <p class="title-page">Usuários Cadastrados
+          <button class="btn btn-success btn-sm float-end" (click)="openModalNewUser()"><i class="fa-solid fa-plus" style="font-size: 18px;"></i> Adicionar Usuário</button>
+        </p>
+        </div>
+      </div>
+      <ng-container *ngIf="dataUser$ | async as usuarios ; else carregando">
+        <p-table #tableUsers [value]="usuarios" styleClass="p-datatable-striped" [reorderableColumns]="true" [sortOrder]="1" [scrollable]="true" scrollHeight="80vh" [globalFilterFields]="['id','nome','equipe','login']">
+          <ng-template pTemplate="caption">
+            <div class="p-grid p-justify-end">
+              <div class="p-inputgroup">
+        <span class="p-inputgroup-addon">
+          <i class="pi pi-search"></i>
+        </span>
+                <input type="text" pInputText
+                       (input)="onSearchInput($event)"
+                       placeholder="Search teams..." />
+              </div>
+            </div>
+          </ng-template>
+          <ng-template pTemplate="header" #header>
+            <tr>
+              <th style="width:3rem" class="header-table"></th>
+              <th class="header-table" pSortableColumn="id"><div class="flex items-center gap-2">
+                Id
+                <p-sortIcon field="id" />
+              </div></th>
+              <th class="header-table" pSortableColumn="nome"><div class="flex items-center gap-2">
+                Nome
+                <p-sortIcon field="id" />
+              </div></th>
+              <th width="25%" class="header-table" pSortableColumn="equipe"><div class="flex items-center gap-2">
+                Equipe
+                <p-sortIcon field="id" />
+              </div></th>
+              <th width="25%" class="header-table" pSortableColumn="login"><div class="flex items-center gap-2">
+                Login
+                <p-sortIcon field="id" />
+              </div></th>
+              <th width="5%" class="header-table"></th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-product let-index="rowIndex" #body>
+            <tr [pReorderableRow]="index">
+              <td>
+                <span class="fa-solid fa-bars" pReorderableRowHandle></span>
+              </td>
+              <td>{{product.id}}</td>
+              <td>
+                <p class="click link"><a (click)="loadUser(product.id)">{{product.nome}}</a></p>
+              </td>
+              <td>
+                <p>{{product.equipe.equipe}}</p>
+              </td>
+              <td>
+                <p>{{product.login}}</p>
+              </td>
+              <td><i class="fa-solid fa-xmark click" style="color: #ff0000; font-size: 24px;" (click)="deleteUser(product.id)"></i></td>
+            </tr>
+          </ng-template>
+        </p-table>
+        </ng-container>
+      <ng-template #carregando>
+        <p>Carregando...</p>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<p-dialog [(visible)]="modalNewUserVisible" [style]="{width: '50vw', height: '60vh'}" [closable]="false">
+  <ng-template pTemplate="header">
+    <p class="header-modal">Cadastro de Usuário <i class="fa-solid fa-xmark click float-end" style="color: #ff0000; font-size: 24px;" (click)="closeModalNewUser()"></i></p>
+</ng-template>
+  <form [formGroup]="formUsuario" (ngSubmit)="submitUserForm()">
+    <div class="row mt-3">
+      <div class="col-12">
+        <label class="titulo-label">Nome</label>
+        <input type="text" class="form-control form-control-sm" formControlName="nome"/>
+        <div *ngIf="formUsuario.get('nome')?.invalid && formUsuario.get('nome')?.touched">
+          <small style="color: red;">Nome é obrigatório</small>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-2">
+      <div class="col-6">
+        <label class="titulo-label">Equipe</label><br>
+        <p-dropdown *ngIf="dropNewUser" class="" [options]="(dataTeams$ | async) || []" [autoDisplayFirst]="true" optionLabel="equipe"  formControlName="equipe" placeholder="Selecione uma Equipe" [style]="{width: '100%', height: '32px'}"></p-dropdown>
+        <p-dropdown *ngIf="!dropNewUser" class="" [options]="(dataTeams$ | async) || []" [autoDisplayFirst]="false" optionLabel="equipe"  formControlName="equipe" placeholder="Selecione uma Equipe" [style]="{width: '100%', height: '32px'}"></p-dropdown>
+      <div *ngIf="formUsuario.get('idEquipe')?.invalid && formUsuario.get('idEquipe')?.touched">
+        <small style="color: red;">Equipe é obrigatório</small>
+      </div>
+      </div>
+      <div class="col-6">
+        <label class="titulo-label">Login</label>
+        <input type="text" class="form-control form-control-sm" formControlName="login"/>
+        <div *ngIf="formUsuario.get('login')?.invalid && formUsuario.get('login')?.touched">
+          <small style="color: red;">Login é obrigatório</small>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-2">
+      <div class="col-12">
+<!--        <button class="btn btn-sm btn-primary float-end mt-4" [disabled]="formUsuario.invalid">{{ formUsuario.value.id ? 'Atualizar' : 'Cadastrar' }}</button>-->
+        <button class="btn btn-sm btn-primary float-end mt-4">{{ formUsuario.value.id ? 'Atualizar' : 'Cadastrar' }}</button>
+      </div>
+    </div>
+  </form>
+</p-dialog>

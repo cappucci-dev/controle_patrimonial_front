@@ -1,0 +1,128 @@
+.p-menubar {
+  padding: 0rem !important;
+  background: #f9fafb;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.p-menubar .p-menubar-root-list > .p-menuitem > .p-menuitem-content .p-menuitem-link .p-menuitem-text {
+  color: #eff1f5 !important;
+}
+
+.p-menubar {
+  padding: 0rem !important;
+  background: #000000;
+  color: #f4f5f5;
+  border: 1px solid #020202;
+  border-radius: 0px;
+}
+
+.p-button {
+  margin: 0;
+  display: inline-flex;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  align-items: center;
+  vertical-align: bottom;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  padding: 5px !important;
+  font-size: 12px !important;
+}
+
+.p-inputtext {
+  font-family: var(--font-family);
+  font-feature-settings: var(--font-feature-settings, normal);
+  font-size: 1rem;
+  color: #4b5563;
+  background: #ffffff;
+  padding: 0.4rem 0.75rem !important;
+  border: 1px solid #d1d5db;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  border-radius: 6px;
+}
+
+.p-dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  background-color: #000000ad !important;
+}
+
+.p-dialog .p-dialog-header {
+  border-bottom: 0 none;
+  background: #bec2cb;
+  color: #374151;
+  padding: 0.5rem;
+  border-top-right-radius: 6px;
+  border-top-left-radius: 6px;
+}
+
+.p-dialog .p-dialog-content {
+  background: #63676f;
+  color: #4b5563;
+  padding: 0 1.5rem 2rem 1.5rem;
+}
+
+.p-button {
+  margin: 0;
+  display: none !important;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  align-items: center;
+  vertical-align: bottom;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  padding: 5px !important;
+  font-size: 12px !important;
+}
+
+.p-inputtext {
+  font-family: var(--font-family);
+  font-feature-settings: var(--font-feature-settings, normal);
+  font-size: 1rem;
+  color: #4b5563;
+  background: #ffffff;
+  padding: 0.4rem 0.75rem !important;
+  border: 1px solid #d1d5db;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  border-radius: 6px;
+  height: 30px;
+}
+
+.p-submenu-list {
+  z-index: 999;
+}
+
+.p-menubar .p-menuitem.p-highlight > .p-menuitem-content {
+  color: #1D4ED8;
+  background: #4590f1;
+}
+
+.p-menubar .p-menuitem:not(.p-highlight):not(.p-disabled).p-focus > .p-menuitem-content {
+  color: #1D4ED8;
+  background: #4590f1;
+}
+
+.p-inputgroup-addon {
+  background: #e9ecef;
+  color: #6c757d;
+  border-top: 1px solid #ced4da;
+  border-left: 1px solid #ced4da;
+  border-bottom: 1px solid #ced4da;
+  padding: 0 0.75rem;
+  min-width: 3rem;
+}

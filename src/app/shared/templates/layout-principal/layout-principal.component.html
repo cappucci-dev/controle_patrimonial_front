@@ -1,0 +1,25 @@
+<div>
+  <p-menubar [model]="items">
+  </p-menubar>
+</div>
+
+<p-dialog [modal]="true" [(visible)]="visible" [style]="{ width: '40%', height: '30%' }">
+  <ng-template pTemplate="header">
+    <p class="header-modal">Cadastro de Usuário <i class="fa-solid fa-xmark click float-end"
+                                                   style="color: #ff0000; font-size: 24px;"
+                                                   (click)="closeModalUploadFile()"></i></p>
+  </ng-template>
+  <div class="row mt-2">
+    <div class="col-6">
+      <p class="text-modal"><input type="radio" name="tipoArquivo" value="equipe" [(ngModel)]="tipoArquivo"> Adicionar Equipes</p>
+      <p class="text-modal"><input type="radio" name="tipoArquivo" value="funcionario" [(ngModel)]="tipoArquivo"> Adicionar Funcionario</p>
+      <p class="text-modal"><input type="radio" name="tipoArquivo" value="dispositivo" [(ngModel)]="tipoArquivo"> Adicionar Dispositivo</p>
+    </div>
+    <div class="col-6">
+      <p class="text-modal">Faça o upload do arquivo</p>
+      <input #fileInput type="file" (change)="onFileSelected($event)">
+      <button class="btn btn-primary float-end mt-4" (click)="SendFile()">Enviar</button>
+    </div>
+  </div>
+</p-dialog>
+<router-outlet></router-outlet>

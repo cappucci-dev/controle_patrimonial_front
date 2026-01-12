@@ -1,0 +1,113 @@
+<div class="background-geral">
+  <div class="row pt-3 px-3">
+    <div class="col-12">
+      <div class="row">
+        <div class="col-12">
+          <p class="title-page">Controle de Dispositivos
+        </p>
+        </div>
+      </div>
+      <ng-container *ngIf="dataInfoDevices$ | async as itens; else carregando">
+        <p-table #tableDevices [value]="itens" styleClass="p-datatable-striped" [reorderableColumns]="true" [scrollable]="true" scrollHeight="70vh" [globalFilterFields]="['nome','categoria','status','matricula','responsavel']">
+          <ng-template pTemplate="caption">
+            <div class="p-grid p-justify-end">
+              <div class="p-inputgroup">
+        <span class="p-inputgroup-addon">
+          <i class="pi pi-search"></i>
+        </span>
+                <input type="text" pInputText
+                       (input)="onSearchInput($event)"
+                       placeholder="Search teams..."/>
+              </div>
+            </div>
+          </ng-template>
+          <ng-template pTemplate="header" #header>
+            <tr>
+              <th width="5%" class="header-table"></th>
+              <th width="20%" class="header-table" pSortableColumn="nome"><div class="flex items-center gap-2">
+                Ativo
+                <p-sortIcon field="nome" />
+              </div></th>
+              <th width="10%" class="header-table" pSortableColumn="categoria"><div class="flex items-center gap-2">
+                Categoria
+                <p-sortIcon field="categoria" />
+              </div></th>
+              <th width="10%" class="header-table text-center" pSortableColumn="status"><div class="flex items-center gap-2">
+                Status
+                <p-sortIcon field="status" />
+              </div></th>
+              <th width="11%" class="header-table text-center" pSortableColumn="matricula"><div class="flex items-center gap-2">
+                Matrícula
+                <p-sortIcon field="matricula" />
+              </div></th>
+              <th width="31%" class="header-table" pSortableColumn="responsavel"><div class="flex items-center gap-2">
+                Responsável
+                <p-sortIcon field="responsavel" />
+              </div></th>
+              <th width="20%" class="header-table text-center" pSortableColumn="tempoUso"><div class="flex items-center gap-2">
+                Tempo de Uso
+                <p-sortIcon field="tempoUso" />
+              </div></th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-product let-index="rowIndex" #body>
+            <tr [pReorderableRow]="index">
+              <td>
+                <span class="fa-solid fa-bars" pReorderableRowHandle></span>
+              </td>
+              <td>
+                <a class="click link" (click)="loadDevice(product.id)">{{product.nome}}</a>
+              </td>
+              <td>{{product.categoria}}</td>
+              <td class="text-center">
+                {{product.status}}
+              </td>
+              <td class="text-center">
+                {{product.matricula}}
+              </td>
+              <td>
+                {{product.responsavel}}
+              </td>
+              <td class="text-center">
+                {{ product.tempoUso === '0001-01-01T00:00:00' ? '-' : (product.tempoUso | date:'dd/MM/yyyy') }}
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </ng-container>
+      <ng-template #carregando>
+        <p>Carregando...</p>
+      </ng-template>
+
+    </div>
+  </div>
+</div>
+
+
+<p-dialog [(visible)]="modalControlDevice" [style]="{width: '50vw', height: '400px'}">
+  <ng-template pTemplate="header">
+    <p class="header-modal">Editar Dispositivo <i class="fa-solid fa-xmark click float-end" style="color: #ff0000; font-size: 24px;" (click)="closeModalControlDevice()"></i></p>
+</ng-template>
+  <form [formGroup]="formEquipamentos" (ngSubmit)="saveDevice">
+    <div class="row mt-3">
+      <div class="col-12">
+        <p class="titulo-label device-info"><span>{{formEquipamentos.get('nome')?.value}}</span><span>{{formEquipamentos.get('categoria')?.value}}</span><span>{{formEquipamentos.get('matricula')?.value}}</span></p>
+      </div>
+    </div>
+    <div class="row mt-2">
+      <div class="col-5">
+        <label class="titulo-label">Status</label><br>
+        <p-dropdown [options]="(dataStatus$ | async) || []" optionLabel="status" optionValue="id" formControlName="status" placeholder="Selecione um Status" (onChange)="onStatusChange($event)" [style]="{width: '100%', height: '32px'}"></p-dropdown>
+      </div>
+      <div class="col-7">
+        <label class="titulo-label">Funcionário em posse</label>
+        <p-dropdown [options]="(dataUsers$ | async) || []" optionLabel="nome" optionValue="id" formControlName="idUsuario" placeholder="Selecione um Status" [style]="{width: '100%', height: '32px'}"></p-dropdown>
+      </div>
+    </div>
+    <div class="row mt-2">
+      <div class="col-3">
+        <button class="btn btn-sm btn-primary mt-4" (click)="saveDevice()">Salvar</button>
+      </div>
+    </div>
+  </form>
+</p-dialog>

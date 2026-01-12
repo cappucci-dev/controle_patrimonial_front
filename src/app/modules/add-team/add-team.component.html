@@ -1,0 +1,115 @@
+<div class="background-geral">
+  <div class="row pt-3 px-3">
+    <div class="col-12">
+      <div class="row">
+        <div class="col-12">
+          <p class="title-page">Equipes Cadastradas
+
+            <button class="btn btn-success btn-sm float-end" (click)="openModalNewTeam()"><i class="fa-solid fa-plus"
+                                                                                             style="font-size: 18px;"></i>
+              Adicionar Equipe
+            </button>
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <ng-container *ngIf="dataTeams$ | async as equipes ; else carregando">
+            <p-table #tableTeams [value]="equipes" styleClass="p-datatable-striped" [reorderableColumns]="true"
+                     [scrollable]="true" scrollHeight="80vh" [globalFilterFields]="['id', 'equipe', 'gestor']">
+              <ng-template pTemplate="caption">
+                <div class="p-grid p-justify-end">
+                  <div class="p-inputgroup">
+        <span class="p-inputgroup-addon">
+          <i class="pi pi-search"></i>
+        </span>
+                    <input type="text" pInputText
+                           (input)="onSearchInput($event)"
+                           placeholder="Search teams..."/>
+                  </div>
+                </div>
+              </ng-template>
+              <ng-template pTemplate="header" #header>
+                <tr>
+                  <th style="width:3rem" class="header-table"></th>
+                  <th class="header-table" pSortableColumn="id">
+                    <div class="flex items-center gap-2">
+                      Id
+                      <p-sortIcon field="id"/>
+                    </div>
+                  </th>
+                  <th class="header-table" pSortableColumn="equipe">
+                    <div class="flex items-center gap-2">
+                      Equipe
+                      <p-sortIcon field="equipe"/>
+                    </div>
+                  </th>
+                  <th width="25%" class="header-table" pSortableColumn="gestor">
+                    <div class="flex items-center gap-2">
+                      Gestor
+                      <p-sortIcon field="gestor"/>
+                    </div>
+                  </th>
+                  <th width="5%" class="header-table"></th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" #body let-product let-index="rowIndex">
+                <tr [pReorderableRow]="index">
+                  <td>
+                    <span class="fa-solid fa-bars" pReorderableRowHandle></span>
+                  </td>
+                  <td>{{ product.id }}</td>
+                  <td>
+                    <p class="click link"><a (click)="loadTeam(product.id)">{{ product.equipe }}</a></p>
+                  </td>
+                  <td>
+                    <p>{{ product.gestor }}</p>
+                  </td>
+                  <td><i class="fa-solid fa-xmark click" style="color: #ff0000; font-size: 24px;"
+                         (click)="deleteTeam(product.id)"></i></td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </ng-container>
+          <ng-template #carregando>
+            <p>Carregando...</p>
+          </ng-template>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<p-dialog [(visible)]="modalNewTeamVisible" [style]="{width: '50vw', height: '60vh'}" [closable]="false">
+  <ng-template pTemplate="header">
+    <p class="header-modal">Cadastro de Equipe <i class="fa-solid fa-xmark click float-end"
+                                                  style="color: #ff0000; font-size: 24px;"
+                                                  (click)="closeModalNewTeam()"></i></p>
+  </ng-template>
+  <form [formGroup]="formEquipe" (ngSubmit)="submitTeamForm()">
+    <div class="row mt-3">
+      <div class="col-12">
+        <label class="titulo-label">Equipe</label>
+        <input type="text" class="form-control form-control-sm" formControlName="equipe"/>
+        <div *ngIf="formEquipe.get('equipe')?.invalid && formEquipe.get('equipe')?.touched">
+          <small style="color: red;">Equipe é obrigatória</small>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-2">
+      <div class="col-9">
+        <label class="titulo-label">Gestor</label>
+        <input type="text" class="form-control form-control-sm" formControlName="gestor"/>
+        <div *ngIf="formEquipe.get('gestor')?.invalid && formEquipe.get('gestor')?.touched">
+          <small style="color: red;">Gestor é obrigatório</small>
+        </div>
+      </div>
+      <div class="col-3">
+        <button class="btn btn-sm btn-primary float-end mt-4"
+                [disabled]="formEquipe.invalid">{{ formEquipe.value.id ? 'Atualizar' : 'Cadastrar' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</p-dialog>

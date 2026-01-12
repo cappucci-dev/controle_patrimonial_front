@@ -1,0 +1,199 @@
+<div class="background-geral">
+  <div class="row pt-3 px-3">
+    <div class="col-12">
+      <div class="row">
+        <div class="col-12">
+          <p class="title-page">Dispositivos Cadastrados
+            <button class="btn btn-success btn-sm float-end" (click)="openModalNewDevice()"><i class="fa-solid fa-plus"
+                                                                                               style="font-size: 18px;"></i>
+              Adicionar Dispositivo
+            </button>
+          </p>
+        </div>
+      </div>
+      <p-table #tableDevice [value]="(dataDevices$ | async) || []" styleClass="p-datatable-striped height-table"
+               [reorderableColumns]="true" [scrollable]="true" scrollHeight="70vh"
+               [globalFilterFields]="['nome','categoria','matricula']">
+        <ng-template pTemplate="caption">
+          <div class="p-grid p-justify-end">
+            <div class="p-inputgroup">
+        <span class="p-inputgroup-addon">
+          <i class="pi pi-search"></i>
+        </span>
+              <input type="text" pInputText
+                     (input)="onSearchInput($event)"
+                     placeholder="Search teams..."/>
+            </div>
+          </div>
+        </ng-template>
+        <ng-template pTemplate="header" #header>
+          <tr>
+            <th width="7%" class="header-table"></th>
+            <th width="31%" class="header-table" pSortableColumn="nome">
+              <div class="flex items-center gap-2">
+                Ativo
+                <p-sortIcon field="nome"/>
+              </div>
+            </th>
+            <th width="25%" class="header-table" pSortableColumn="categoria">
+              <div class="flex items-center gap-2">
+                Categoria
+                <p-sortIcon field="categoria"/>
+              </div>
+            </th>
+            <th width="15%" class="header-table" pSortableColumn="matricula">
+              <div class="flex items-center gap-2">
+                Matrícula
+                <p-sortIcon field="matricula"/>
+              </div>
+            </th>
+            <th width="15%" class="header-table" pSortableColumn="tempoUso">
+              <div class="flex items-center gap-2">
+                Tempo de Uso
+                <p-sortIcon field="tempoUso"/>
+              </div>
+            </th>
+            <th width="7%" class="header-table"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-product let-index="rowIndex" #body>
+          <tr [pReorderableRow]="index">
+            <td>
+              <span class="fa-solid fa-bars" pReorderableRowHandle></span>
+            </td>
+            <td><a class="click" (click)="editDevice(product)">{{ product.nome }}</a></td>
+            <td>{{ product.categoria }}</td>
+            <td>{{ product.matricula }}</td>
+            <td>{{ product.tempoUso | date: "dd/MM/yyyy" }}</td>
+            <td>
+              <i class="fa-regular fa-eye click me-3" style="color: #082049; "
+                 (click)="imageDevice.toggle($event);getPictureDevice(product.imagem)"></i>
+              <i class="fa-solid fa-user-pen click me-3" style="color: #1558cb;" (click)="editDevice(product)"></i>
+              <i class="fa-solid fa-xmark click" style="color: #ff0000; font-size: 24px;"
+                 (click)="deleteDevice(product.id)"></i>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <p-dialog [(visible)]="modalNewDeviceVisible" [style]="{width: '600px', height: '100%'}" [closable]="false">
+      <ng-template pTemplate="header">
+        <p class="header-modal">Cadastro de Dispositivo <i class="fa-solid fa-xmark click float-end"
+                                                           style="color: #ff0000; font-size: 24px;"
+                                                           (click)="closeModalNewDevice()"></i></p>
+      </ng-template>
+      <form [formGroup]="formEquipamentos" (ngSubmit)="submitDeviceForm()">
+        <div class="row mt-2">
+          <div class="col-12">
+            <label class="titulo-label">Nome do Ativo</label>
+            <input type="text" class="form-control form-control-sm" formControlName="nome">
+            <div *ngIf="formEquipamentos.get('nome')?.invalid && formEquipamentos.get('nome')?.touched">
+              <small style="color: red;">Nome é obrigatório</small>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-2">
+          <div class="col-6">
+            <div class="container-button-add-categoria">
+              <label class="titulo-label">Categoria</label>
+              <a class="add-categoria-button click" pTooltip="Cadastrar nova categoria"><i class="fa-solid fa-plus"
+                                                                                           style="color: #037e01;"
+                                                                                           (click)="openModalNewCategory()"></i></a>
+            </div>
+            <p-dropdown *ngIf="dropNewDevice" class="dropdown-categorias" [options]="(dataCategories$ | async) || []" [autoDisplayFirst]="false" optionLabel="nome" formControlName="categoria" placeholder="Selecione uma Categoria"></p-dropdown>
+            <p-dropdown *ngIf="!dropNewDevice" class="dropdown-categorias" [options]="(dataCategories$ | async) || []" [autoDisplayFirst]="true" optionLabel="nome" formControlName="categoria" placeholder="Selecione uma Categoria"></p-dropdown>
+            <div *ngIf="formEquipamentos.get('categoria')?.invalid && formEquipamentos.get('categoria')?.touched">
+              <small style="color: red;">Categoria é obrigatório</small>
+            </div>
+          </div>
+          <div class="col-6">
+            <label class="titulo-label">Matricula</label>
+            <input type="text" class="form-control form-control-sm" formControlName="matricula"
+                   (keyup)="verifyRegister(newDevice.matricula)">
+            <div *ngIf="formEquipamentos.get('matricula')?.invalid && formEquipamentos.get('matricula')?.touched">
+              <small style="color: red;">Matricula é obrigatória</small>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-2">
+          <div class="col-6">
+            <p-calendar
+              formControlName="tempoUso"
+              dateFormat="dd/mm/yy"
+              [showIcon]="true"
+              placeholder="Selecione a data"
+              [style]="{ width: '100%' }">
+            </p-calendar>
+          </div>
+        </div>
+        <div class="row mt-4">
+          <div class="col-9">
+            <div class="file-upload">
+              <label class="custom-file-upload">
+                <input type="file" (change)="onFileSelected($event)">
+                Escolha o arquivo
+              </label>
+              <span class="file-name">{{ selectedFileName }}</span>
+            </div>
+          </div>
+          <div class="col-3">
+            <button class="btn btn-sm btn-primary float-end " type="submit">Cadastrar</button>
+          </div>
+        </div>
+      </form>
+    </p-dialog>
+
+    <p-dialog [(visible)]="modalNewCategoryVisible" [style]="{width: '550px', height: '370px'}" [closable]="false">
+      <ng-template pTemplate="header">
+        <p class="header-modal">Cadastro de Categoria <i class="fa-solid fa-xmark click float-end"
+                                                         style="color: #ff0000; font-size: 24px;"
+                                                         (click)="closeModalNewCategory()"></i></p>
+      </ng-template>
+      <form [formGroup]="formCategorias" (ngSubmit)="submitCategoryForm()">
+        <div class="row pt-3">
+          <div class="col-6">
+            <div class="row mt-2">
+              <div class="col-12">
+                <label class="titulo-label">Nome da Categoria</label>
+                <input type="text" class="form-control form-control-sm" formControlName="nome">
+                <div *ngIf="formCategorias.get('nome')?.invalid && formCategorias.get('nome')?.touched">
+                  <small style="color: red;">Nome é obrigatório</small>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-2">
+              <div class="col-12">
+                <button class="btn btn-sm btn-primary float-end"
+                        [disabled]="formCategorias.invalid">{{ formEquipamentos.value.id ? 'Atualizar' : 'Cadastrar' }}
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 border-left">
+            <table style="height: 100%;overflow:auto;overflow-x:hidden;">
+              <thead>
+              <tr style="border-bottom: 1px solid #d9d8d8;">
+                <th width="93%" style="color: #fff;">Categorias</th>
+                <th width="7%"></th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr *ngFor="let category of dataCategories$ | async">
+                <td style="color:#d9d8d8">{{ category.nome }}</td>
+                <td><i class="fa-solid fa-xmark click" style="color: #ff0000; font-size:20px"
+                       (click)="deleteCategory(category.id)"></i></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </form>
+
+    </p-dialog>
+  </div>
+
+</div>
+<p-overlayPanel #imageDevice my="left top" at="right top">
+  <img [src]="base64Image" alt="product" style="max-width: 240px;"/>
+</p-overlayPanel>

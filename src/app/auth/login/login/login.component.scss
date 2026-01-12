@@ -1,0 +1,38 @@
+.login-page{
+  height: 100vh;
+  background: #c0c8cd;
+}
+
+.login-content {
+  background: url('./../../../../assets/images/background-login.png') no-repeat right bottom;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-content-box{
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.box-login{
+  min-height: 30vh;
+  width: 20vw;
+  display: flex;
+  flex-direction: column;
+  border: 5px solid #696969;
+  border-radius: 15px;
+  background: rgba(0, 0, 0, 0.7411764706);
+  box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.7411764706);
+}
+
+.btn-entrar {
+  width: 100%;
+}
+
+.titulo {
+  color: #fff;
+}
